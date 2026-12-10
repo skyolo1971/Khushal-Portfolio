@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode (Original TVA) */
+    --color-bg: #F3F0E7;
+    /* Vintage Paper */
+    --color-bg-card: #F9F7F2;
+    /* Lighter Paper */
+    --color-text: #1a1a1a;
+    /* Ink Black */
+    --color-text-muted: #4a4a4a;
+    --color-accent: #D97706;
+    /* Blunt Orange */
+    --color-border: rgba(26, 26, 26, 0.1);
+    --color-accent-transparent: rgba(217, 119, 6, 0.15);
+  }
+
+  .dark {
+    /* Dark Mode (TVA Terminal / Retro Dark) */
+    --color-bg: #1C1C1E;
+    /* Dark Charcoal */
+    --color-bg-card: #2C2C2E;
+    /* Elevated Dark */
+    --color-text: #F3F0E7;
+    /* Paper White */
+    --color-text-muted: #A1A1AA;
+    --color-accent: #F59E0B;
+    /* Brighter Amber for dark mode */
+    --color-border: rgba(243, 240, 231, 0.1);
+    --color-accent-transparent: rgba(245, 158, 11, 0.15);
+  }
+
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold text-[var(--color-text)];
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-block px-8 py-3 rounded-lg font-medium transition-all duration-300 ease-in-out font-sans tracking-wide;
+  }
+
+  .btn-primary {
+    @apply bg-[var(--color-accent)] text-[var(--color-bg)] hover:shadow-lg transform hover:-translate-y-0.5 hover:brightness-90;
+  }
+
+  .btn-outline {
+    @apply border-2 border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] hover:shadow-lg transform hover:-translate-y-0.5;
+  }
+
+  .section {
+    @apply py-20 px-6 max-w-7xl mx-auto;
+  }
+}
