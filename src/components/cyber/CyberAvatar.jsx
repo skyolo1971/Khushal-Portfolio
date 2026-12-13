@@ -160,24 +160,36 @@ const CyberAvatar = ({ unlocked }) => {
       const { x, y, hovering } = pointerRef.current;
       const scanning = scanningRef.current;
 
-      // Smooth 3D head parallax + gentle breathing float
-      const targetRy = hovering ? x * 0.24 : Math.sin(t * 0.7) * 0.05;
-      const targetRx = hovering ? -y * 0.18 : Math.cos(t * 0.5) * 0.03;
+      // Continuous video-like lifelike motion + smooth cursor parallax
+      const idleRy = Math.sin(t * 0.85) * 0.09 + Math.sin(t * 0.42) * 0.04;
+      const idleRx = Math.cos(t * 0.65) * 0.045;
+      const targetRy = hovering ? x * 0.24 : idleRy;
+      const targetRx = hovering ? -y * 0.18 : idleRx;
       avatarGroup.rotation.y = THREE.MathUtils.lerp(avatarGroup.rotation.y, targetRy, 0.08);
       avatarGroup.rotation.x = THREE.MathUtils.lerp(avatarGroup.rotation.x, targetRx, 0.08);
-      avatarGroup.position.y = Math.sin(t * 1.4) * 0.035;
+      avatarGroup.position.y = Math.sin(t * 1.5) * 0.04;
+
+      // Subtle breathing scale & dynamic rim-light shimmer
+      const breathX = 1 + Math.sin(t * 1.7) * 0.012;
+      const breathY = 1 + Math.sin(t * 1.7 + 0.5) * 0.015;
+      avatarGroup.scale.set(breathX, breathY, 1);
+
+      emeraldRim.position.x = -1.8 + Math.sin(t * 1.1) * 0.35;
+      emeraldRim.position.y = 0.4 + Math.cos(t * 0.9) * 0.25;
+      crimsonRim.position.x = 1.8 + Math.cos(t * 1.0) * 0.35;
+      crimsonRim.position.y = -0.3 + Math.sin(t * 0.8) * 0.25;
 
       // Subtle 3D ring tilt & rotation
-      outerRing.rotation.z = t * (scanning ? 1.4 : 0.25);
+      outerRing.rotation.z = t * (scanning ? 1.4 : 0.32);
       outerRing.rotation.x = targetRx * 0.8;
       outerRing.rotation.y = targetRy * 0.8;
       outerRingMat.opacity = THREE.MathUtils.lerp(
         outerRingMat.opacity,
-        scanning ? 0.85 : hovering ? 0.55 : 0.3,
+        scanning ? 0.85 : hovering ? 0.55 : 0.34,
         0.08
       );
 
-      innerRing.rotation.z = -t * (scanning ? 1.8 : 0.35);
+      innerRing.rotation.z = -t * (scanning ? 1.8 : 0.42);
       innerRing.rotation.x = -targetRx * 0.6;
       innerRing.rotation.y = targetRy * 0.6;
       innerRingMat.opacity = THREE.MathUtils.lerp(
@@ -283,6 +295,16 @@ const CyberAvatar = ({ unlocked }) => {
       >
         <div ref={canvasHostRef} className="w-full h-full" />
 
+        {/* Subtle Continuous Holographic Scanlines & Live Feed Sweep */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(16, 185, 129, 0.16) 4px)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-emerald-400/10 to-transparent animate-[liveSweep_4.5s_linear_infinite]" />
+
         {/* Biometric Laser Scan Sweep on Click */}
         {isScanning && (
           <div className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden">
@@ -291,12 +313,13 @@ const CyberAvatar = ({ unlocked }) => {
         )}
 
         {/* HUD Status Badge */}
-        <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 border border-emerald-500/35 font-mono text-[10px] tracking-wider text-emerald-300 whitespace-nowrap">
+        <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 border border-emerald-500/35 font-mono text-[10px] tracking-wider text-emerald-300 whitespace-nowrap flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           {isScanning
             ? 'SCANNING BIOMETRICS...'
             : unlocked
             ? 'ID: S KHUSHAL [VERIFIED]'
-            : 'MOVE CURSOR OR CLICK TO SCAN'}
+            : 'LIVE FEED // CLICK TO SCAN'}
         </div>
       </div>
 
@@ -306,6 +329,10 @@ const CyberAvatar = ({ unlocked }) => {
           15% { opacity: 1; }
           85% { opacity: 1; }
           100% { transform: translateY(380px); opacity: 0; }
+        }
+        @keyframes liveSweep {
+          0% { transform: translateY(-64px); }
+          100% { transform: translateY(380px); }
         }
       `}</style>
     </div>

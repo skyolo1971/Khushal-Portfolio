@@ -66,14 +66,14 @@ const CyberPortfolio = ({ onSwitchMode }) => {
   ];
 
   const skillsData = {
-    'Recon & AppSec [Placeholder]': [
+    'Recon & AppSec': [
       'OWASP Top 10',
       'Burp Suite',
       'Nmap',
       'Gobuster / ffuf',
       'Web Enumeration',
     ],
-    'Systems & Defense [Placeholder]': [
+    'Systems & Defense': [
       'Linux CLI',
       'Wireshark',
       'TCP/IP & DNS',
@@ -118,11 +118,11 @@ const CyberPortfolio = ({ onSwitchMode }) => {
     },
     {
       step: '03',
-      period: 'Ongoing [Placeholder]',
+      period: 'Ongoing',
       title: 'Web Security & Recon Labs',
       role: 'TryHackMe / PortSwigger Academy',
       detail:
-        'Working through foundational Linux, network enumeration, and OWASP Top 10 security labs. (Customize with badges & certs later.)',
+        'Working through foundational Linux, network enumeration, and OWASP Top 10 security labs with repeatable methodology notes.',
       accent: 'red',
     },
   ];
@@ -212,7 +212,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
 
             <div>
               <span className="font-mono text-sm text-slate-400 block mb-2">
-                $ whoami
+                $ Please scroll to the bottom to skip CTF Challenges
               </span>
               <h1 className="font-mono text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight">
                 {unlockedStages.identity ? (
@@ -245,7 +245,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
             </p>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-lg leading-relaxed">
-              [Placeholder Bio] Transitioning from full-stack &amp; UI/UX engineering at Christ University, Bangalore into cybersecurity—exploring web app security, network recon, and hands-on CTF labs.
+              Transitioning from full-stack &amp; UI/UX engineering at Christ University, Bangalore into cybersecurity—exploring web app security, network recon, and hands-on CTF labs.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -300,7 +300,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <div className="space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed">
             <p>
-              [Placeholder Narrative] Moving from software design into cybersecurity means looking at every system from{' '}
+              Moving from software design into cybersecurity means looking at every system from{' '}
               <strong className="text-white underline decoration-red-500/60 decoration-2 underline-offset-4">
                 both the builder&apos;s and attacker&apos;s perspective.
               </strong>
@@ -319,7 +319,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
                 <span className="text-red-400">01/</span> Break to Understand
               </h3>
               <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                [Placeholder] Learning offensive recon in safe, authorized labs to understand real attack paths.
+                Learning offensive recon in safe, authorized labs to understand real attack paths.
               </p>
             </div>
             <div>
@@ -327,7 +327,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
                 <span className="text-emerald-400">02/</span> Secure by Default
               </h3>
               <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                [Placeholder] Applying proper headers, least privilege, and input validation to everything I ship.
+                Applying proper headers, least privilege, and input validation to everything I ship.
               </p>
             </div>
             <div>
@@ -335,7 +335,7 @@ const CyberPortfolio = ({ onSwitchMode }) => {
                 <span className="text-red-400">03/</span> Document Everything
               </h3>
               <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-                [Placeholder] Turning lab discoveries into clear, repeatable writeups and checklists.
+                Turning lab discoveries into clear, repeatable writeups and checklists.
               </p>
             </div>
           </div>
@@ -353,8 +353,8 @@ const CyberPortfolio = ({ onSwitchMode }) => {
           </div>
           <span
             className={`font-mono text-xs px-3 py-1 rounded-full border ${unlockedStages.arsenal
-                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+              : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
               }`}
           >
             {unlockedStages.arsenal ? 'CTF STAGE 2 CLEARED' : 'PREVIEW MODE (SOLVE FLAG 2 IN CTF)'}
@@ -433,8 +433,8 @@ const CyberPortfolio = ({ onSwitchMode }) => {
               <div className="flex items-center gap-3 mb-5">
                 <div
                   className={`w-11 h-11 rounded-xl shrink-0 flex items-center justify-center font-mono text-sm font-bold border bg-[#06090C] ${item.accent === 'red'
-                      ? 'border-red-500/60 text-red-400 shadow-[0_0_16px_rgba(239,68,68,0.18)]'
-                      : 'border-emerald-400/60 text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
+                    ? 'border-red-500/60 text-red-400 shadow-[0_0_16px_rgba(239,68,68,0.18)]'
+                    : 'border-emerald-400/60 text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
                     }`}
                 >
                   {item.step}
